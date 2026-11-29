@@ -118,3 +118,6 @@ def interpolate_position(lat1, lon1, lat2, lon2, fraction):
 
 def generate_flight_plan(flight: Flight):
 
+     if not -90 <= flight.origin_lat <= 90:
+        raise ValueError("Invalid origin latitude.")
+
