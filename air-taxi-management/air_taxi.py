@@ -124,4 +124,7 @@ def generate_flight_plan(flight: Flight):
     if not -90 <= flight.destination_lat <= 90:
         raise ValueError("Invalid destination latitude.")
 
+   if not -180 <= flight.origin_lon <= 180:
+        raise ValueError("Invalid origin longitude.")
+
 
