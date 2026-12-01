@@ -135,4 +135,12 @@ def generate_flight_plan(flight: Flight):
 
 
 
+    distance = haversine(
+        flight.origin_lat,
+        flight.origin_lon,
+        flight.destination_lat,
+        flight.destination_lon
+
+
+
 
