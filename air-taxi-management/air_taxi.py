@@ -133,13 +133,11 @@ def generate_flight_plan(flight: Flight):
     if flight.cruise_altitude <= 0:
         raise ValueError("Cruise altitude must be positive.")
 
+    start = datetime.fromisoformat(
+        flight.departure_time.replace("Z", "+00:00")
+    )
 
-
-    distance = haversine(
-        flight.origin_lat,
-        flight.origin_lon,
-        flight.destination_lat,
-        flight.destination_lon
+  
 
 
 
