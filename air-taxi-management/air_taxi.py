@@ -140,6 +140,9 @@ def generate_flight_plan(flight: Flight):
       if start.tzinfo is None:
         raise ValueError("Departure time must include a timezone.")
 
+   start = start.astimezone(timezone.utc)
+
+
 
 
 
