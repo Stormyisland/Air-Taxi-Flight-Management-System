@@ -149,5 +149,6 @@ def generate_flight_plan(flight: Flight):
         flight.destination_lon
     )
 
+ duration = distance / flight.speed
 
 
