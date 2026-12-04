@@ -142,7 +142,12 @@ def generate_flight_plan(flight: Flight):
 
    start = start.astimezone(timezone.utc)
 
-
+   distance = haversine(
+        flight.origin_lat,
+        flight.origin_lon,
+        flight.destination_lat,
+        flight.destination_lon
+    )
 
 
 
