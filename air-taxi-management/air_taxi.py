@@ -157,6 +157,8 @@ def generate_flight_plan(flight: Flight):
 
     waypoints = []
 
+   for i in range(waypoint_count + 1):
+
  duration = distance / flight.speed
 
 
