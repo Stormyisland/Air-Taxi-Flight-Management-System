@@ -149,6 +149,14 @@ def generate_flight_plan(flight: Flight):
         flight.destination_lon
     )
 
+      arrival = start + timedelta(seconds=duration)
+
+    waypoint_count = max(
+        1, math.ceil(distance / WAYPOINT_SPACING)
+    )
+
+    waypoints = []
+
  duration = distance / flight.speed
 
 
