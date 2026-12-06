@@ -161,6 +161,13 @@ def generate_flight_plan(flight: Flight):
 
  duration = distance / flight.speed
 
-    
-  fraction = i / waypoint_count
+ fraction = i / waypoint_count
+
+    lat, lon = interpolate_position(
+            flight.origin_lat,
+            flight.origin_lon,
+            flight.destination_lat,
+            flight.destination_lon,
+            fraction
+        )
 
