@@ -175,3 +175,13 @@ def generate_flight_plan(flight: Flight):
         waypoint_time = start + timedelta(
             seconds=duration * fraction
         )
+
+
+    waypoints.append(
+            Waypoint(
+                latitude=lat,
+                longitude=lon,
+                altitude=flight.cruise_altitude,
+                estimated_time=waypoint_time.isoformat()
+            )
+        ) 
