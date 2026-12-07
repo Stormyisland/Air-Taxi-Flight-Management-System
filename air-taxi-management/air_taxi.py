@@ -171,3 +171,7 @@ def generate_flight_plan(flight: Flight):
             fraction
         )
 
+    
+        waypoint_time = start + timedelta(
+            seconds=duration * fraction
+        )
