@@ -185,3 +185,14 @@ def generate_flight_plan(flight: Flight):
                 estimated_time=waypoint_time.isoformat()
             )
         ) 
+
+ return {
+        "aircraft_id": flight.aircraft_id,
+        "distance_meters": round(distance, 2),
+        "estimated_duration_seconds": round(duration, 2),
+        "departure_time": start.isoformat(),
+        "estimated_arrival": arrival.isoformat(),
+        "waypoints": [
+            asdict(w) for w in waypoints
+        ]
+    }
