@@ -196,3 +196,5 @@ def generate_flight_plan(flight: Flight):
             asdict(w) for w in waypoints
         ]
     }
+
+    # POSITION PREDICTION
