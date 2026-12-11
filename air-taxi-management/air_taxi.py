@@ -198,3 +198,6 @@ def generate_flight_plan(flight: Flight):
     }
 
     # POSITION PREDICTION
+
+def predict_position(flight, plan, timestamp):
+    
