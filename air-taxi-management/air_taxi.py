@@ -205,3 +205,7 @@ def predict_position(flight, plan, timestamp):
         plan["departure_time"]
     )
     
+    if not -90 <= flight.origin_lat <= 90:
+        raise ValueError("Invalid origin latitude.")
+
+    
