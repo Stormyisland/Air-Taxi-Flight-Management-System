@@ -201,15 +201,39 @@ def generate_flight_plan(flight: Flight):
 
 def predict_position(flight, plan, timestamp):
 
-     start = datetime.fromisoformat(
+    start = datetime.fromisoformat(
         plan["departure_time"]
     )
-    
-    if not -90 <= flight.origin_lat <= 90:
-        raise ValueError("Invalid origin latitude.")
 
-      if not -90 <= flight.destination_lat <= 90:
-        raise ValueError("Invalid destination latitude.")
+    arrival = datetime.fromisoformat(
+        plan["estimated_arrival"]
+    )
+
+    if timestamp < start or timestamp > arrival:
+        return None
+
+    duration = (arrival - start).total_seconds()
+
+    if duration <= 0:
+        fraction = 0
+    else:
+        fraction = (
+            timestamp - start
+        ).total_seconds() / duration
+
+    lat, lon = interpolate_position(
+        flight.origin_lat,
+        flight.origin_lon,
+        flight.destination_lat,
+        flight.destination_lon,
+        fraction
+    )
+
+    return lat, lon, flight.cruise_altitude
+
+
+
+
 
 
     
