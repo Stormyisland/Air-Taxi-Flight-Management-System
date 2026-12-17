@@ -231,7 +231,7 @@ def predict_position(flight, plan, timestamp):
 
     return lat, lon, flight.cruise_altitude
 
-
+# COLLISION DETECTION
 
 
 
