@@ -234,6 +234,7 @@ def predict_position(flight, plan, timestamp):
 # COLLISION DETECTION
 
 
+def detect_conflicts(flights, plans):
 
 
     
