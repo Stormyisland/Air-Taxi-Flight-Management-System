@@ -236,5 +236,12 @@ def predict_position(flight, plan, timestamp):
 
 def detect_conflicts(flights, plans):
 
+    
+ conflicts = []
+
+    for (flight_a, plan_a), (flight_b, plan_b) in combinations(
+        zip(flights, plans), 2
+    ):
+
 
     
