@@ -243,5 +243,8 @@ def detect_conflicts(flights, plans):
         zip(flights, plans), 2
     ):
 
-
+    
+    start_a = datetime.fromisoformat(
+            plan_a["departure_time"]
+        )
     
