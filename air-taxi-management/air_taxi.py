@@ -248,3 +248,6 @@ def detect_conflicts(flights, plans):
             plan_a["departure_time"]
         )
     
+      arrival = datetime.fromisoformat(
+        plan["estimated_arrival"]
+    )
