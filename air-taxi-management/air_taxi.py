@@ -251,3 +251,6 @@ def detect_conflicts(flights, plans):
       arrival = datetime.fromisoformat(
         plan["estimated_arrival"]
     )
+
+
+      duration = (arrival - start).total_seconds()
