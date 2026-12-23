@@ -254,3 +254,13 @@ def detect_conflicts(flights, plans):
 
 
       duration = (arrival - start).total_seconds()
+
+
+        
+        conflict_detected = False
+
+        while timestamp <= overlap_end:
+
+            pos_a = predict_position(
+                flight_a, plan_a, timestamp
+            )
