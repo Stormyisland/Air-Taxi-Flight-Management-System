@@ -239,28 +239,28 @@ def detect_conflicts(flights, plans):
     
  conflicts = []
 
-    for (flight_a, plan_a), (flight_b, plan_b) in combinations(
+      for (flight_a, plan_a), (flight_b, plan_b) in combinations(
         zip(flights, plans), 2
     ):
 
-    
-    start_a = datetime.fromisoformat(
+        start_a = datetime.fromisoformat(
             plan_a["departure_time"]
         )
-    
-      arrival = datetime.fromisoformat(
-        plan["estimated_arrival"]
-    )
 
+        end_a = datetime.fromisoformat(
+            plan_a["estimated_arrival"]
+        )
 
-      duration = (arrival - start).total_seconds()
+        start_b = datetime.fromisoformat(
+            plan_b["departure_time"]
+        )
 
+        end_b = datetime.fromisoformat(
+            plan_b["estimated_arrival"]
+        )
 
-        
-        conflict_detected = False
+        overlap_start = max(start_a, start_b)
+        overlap_end = min(end_a, end_b)
 
-        while timestamp <= overlap_end:
-
-            pos_a = predict_position(
-                flight_a, plan_a, timestamp
-            )
+        if overlap_start > overlap_end:
+            continue
