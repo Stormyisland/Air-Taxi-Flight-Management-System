@@ -264,3 +264,8 @@ def detect_conflicts(flights, plans):
 
         if overlap_start > overlap_end:
             continue
+
+         timestamp = overlap_start
+        closest_horizontal = float("inf")   
+        closest_vertical = float("inf")
+        closest_time = None
