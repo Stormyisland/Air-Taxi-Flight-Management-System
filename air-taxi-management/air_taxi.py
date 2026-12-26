@@ -269,3 +269,11 @@ def detect_conflicts(flights, plans):
         closest_horizontal = float("inf")   
         closest_vertical = float("inf")
         closest_time = None
+
+        conflict_detected = False
+
+        while timestamp <= overlap_end:
+
+            pos_a = predict_position(
+                flight_a, plan_a, timestamp
+            ) 
