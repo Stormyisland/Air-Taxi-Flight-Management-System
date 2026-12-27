@@ -277,3 +277,8 @@ def detect_conflicts(flights, plans):
             pos_a = predict_position(
                 flight_a, plan_a, timestamp
             ) 
+
+
+     pos_b = predict_position(
+                flight_b, plan_b, timestamp
+            )
