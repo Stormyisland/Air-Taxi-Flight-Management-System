@@ -282,3 +282,9 @@ def detect_conflicts(flights, plans):
      pos_b = predict_position(
                 flight_b, plan_b, timestamp
             )
+
+     if pos_a and pos_b:
+
+                horizontal = haversine(
+                    pos_a[0], pos_a[1],
+                    pos_b[0], pos_b[1]
