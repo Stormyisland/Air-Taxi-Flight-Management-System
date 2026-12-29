@@ -288,3 +288,9 @@ def detect_conflicts(flights, plans):
                 horizontal = haversine(
                     pos_a[0], pos_a[1],
                     pos_b[0], pos_b[1]
+
+     if horizontal < closest_horizontal:
+                    closest_horizontal = horizontal
+                    closest_vertical = vertical
+                    closest_time = timestamp
+
