@@ -294,3 +294,10 @@ def detect_conflicts(flights, plans):
                     closest_vertical = vertical
                     closest_time = timestamp
 
+       if (
+                    horizontal < MIN_HORIZONTAL_SEPARATION
+                    and vertical < MIN_VERTICAL_SEPARATION
+                ):
+                    conflict_detected = True
+
+
