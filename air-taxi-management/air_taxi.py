@@ -300,4 +300,11 @@ def detect_conflicts(flights, plans):
                 ):
                     conflict_detected = True
 
+              timestamp += timedelta(seconds=TIME_STEP)
 
+        if conflict_detected:
+
+            conflicts.append({
+                "aircraft_1": flight_a.aircraft_id,
+                "aircraft_2": flight_b.aircraft_id,
+                "status": "WARNING",
