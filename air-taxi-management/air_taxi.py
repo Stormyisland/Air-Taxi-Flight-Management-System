@@ -308,3 +308,7 @@ def detect_conflicts(flights, plans):
                 "aircraft_1": flight_a.aircraft_id,
                 "aircraft_2": flight_b.aircraft_id,
                 "status": "WARNING",
+                "message": "Predicted loss of separation",
+                "closest_horizontal_meters": round(
+                    closest_horizontal, 2
+                ),
