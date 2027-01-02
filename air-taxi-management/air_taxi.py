@@ -312,3 +312,8 @@ def detect_conflicts(flights, plans):
                 "closest_horizontal_meters": round(
                     closest_horizontal, 2
                 ),
+
+                  ),
+                "closest_vertical_meters": round(
+                    closest_vertical, 2
+                ),
